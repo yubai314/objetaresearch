@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>objet a research — studio</title>
+<meta name="color-scheme" content="light only"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colors_and_type.css"/>
+<link rel="stylesheet" href="site.css"/>
+</head>
+<body>
+  <div id="root" data-screen-label="01 Studio Site"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="TopNav.jsx"></script>
+  <script type="text/babel" src="Hero.jsx"></script>
+  <script type="text/babel" src="ProjectShelf.jsx"></script>
+  <script type="text/babel" src="ReadingList.jsx"></script>
+  <script type="text/babel" src="LetterSignup.jsx"></script>
+  <script type="text/babel" src="Colophon.jsx"></script>
+  <script type="text/babel" src="ProjectView.jsx"></script>
+  <script type="text/babel" src="AboutView.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [page, setPage] = React.useState('work');     // 'work' | 'reading' | 'about' | 'letter'
+      const [project, setProject] = React.useState(null);
+
+      const onNav = (id) => { setProject(null); setPage(id); };
+      const openProject = (p) => { setProject(p); window.scrollTo({ top: 0, behavior: 'instant' }); };
+      const closeProject = () => { setProject(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
+
+      const screenLabel = project
+        ? `02 Project — ${project.title}`
+        : ({ work: '01 Studio Index', reading: '03 Reading List', about: '04 About', letter: '05 Letter' }[page] || '01 Studio Index');
+
+      let body;
+      if (project) {
+        body = <ProjectView project={project} onBack={closeProject}/>;
+      } else if (page === 'work') {
+        body = (
+          <>
+            <Hero/>
+            <ProjectShelf onOpen={openProject}/>
+            <LetterSignup/>
+          </>
+        );
+      } else if (page === 'reading') {
+        body = (
+          <>
+            <ReadingList/>
+            <LetterSignup/>
+          </>
+        );
+      } else if (page === 'about') {
+        body = <AboutView/>;
+      } else if (page === 'letter') {
+        body = (
+          <div style={{ padding: '64px 56px', maxWidth: 1280, margin: '0 auto' }}>
+            <LetterSignup/>
+          </div>
+        );
+      }
+
+      return (
+        <div className="stage" data-screen-label={screenLabel}>
+          <TopNav current={project ? 'work' : page} onNav={onNav}/>
+          {body}
+          <Colophon/>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

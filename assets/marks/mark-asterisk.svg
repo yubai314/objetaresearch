@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g stroke="#2E3F6F" stroke-width="2.4" stroke-linecap="round" fill="none" transform="translate(32 32) rotate(8)">
+    <line x1="-22" y1="0" x2="22" y2="0"></line>
+    <line x1="0" y1="-22" x2="0" y2="22"></line>
+    <line x1="-16" y1="-16" x2="16" y2="16"></line>
+    <line x1="-16" y1="16" x2="16" y2="-16"></line>
+  </g>
+</svg>

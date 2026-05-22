@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="24" fill="#B5B3BD"></rect>
+  <g stroke="#16182A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <line x1="24" y1="200" x2="216" y2="200" fill="none"></line>
+    
+    <ellipse cx="120" cy="186" rx="60" ry="18" fill="#9A9AAB"></ellipse>
+    <ellipse cx="120" cy="186" rx="60" ry="18" fill="none"></ellipse>
+
+    <ellipse cx="116" cy="148" rx="44" ry="16" fill="#DCD9E0"></ellipse>
+    <ellipse cx="116" cy="148" rx="44" ry="16" fill="none"></ellipse>
+
+    <ellipse cx="124" cy="118" rx="30" ry="12" fill="#9A9AAB"></ellipse>
+    <ellipse cx="124" cy="118" rx="30" ry="12" fill="none"></ellipse>
+
+    <ellipse cx="120" cy="96" rx="18" ry="9" fill="#DCD9E0"></ellipse>
+    <ellipse cx="120" cy="96" rx="18" ry="9" fill="none"></ellipse>
+  </g>
+</svg>

@@ -1,0 +1,334 @@
+/* ============================================================
+   objet a research — colors & type tokens
+   A creative-research studio. Hand-drawn, colored-pencil, paper.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---- local brand fonts -------------------------------------------------- */
+@font-face {
+  font-family: 'TeX Gyre Termes';
+  src: url('fonts/texgyretermes-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* The studio uploaded only the regular weight of TeX Gyre Termes.
+   Italic and bold are synthesised by the browser until the real cuts arrive. */
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('fonts/NotoSerifSC-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: only light;
+  /* -----------------------------------------------------------
+     PAPER & INK — the substrate
+     IVORY paper (cooler, paler than the previous warm cream) +
+     warm carbon-black ink with a slight indigo cast.
+     ----------------------------------------------------------- */
+  --paper:        #F6F1E2;  /* ivory white, default bg */
+  --paper-2:      #EFE9D6;  /* deeper page tone */
+  --paper-3:      #E6DEC6;  /* aged ivory */
+  --paper-edge:   #D9CFB3;  /* deckle edge */
+  --paper-white:  #FBF7EC;  /* clean page */
+
+  --ink:          #16182A;  /* deep ink, faint indigo cast */
+  --ink-2:        #2E2F44;  /* medium ink */
+  --ink-3:        #5C5D72;  /* faded */
+  --ink-4:        #9A9AAB;  /* light */
+  --ink-5:        #C6C5D2;  /* very faint */
+
+  /* -----------------------------------------------------------
+     BRAND BLUE — Nanjing blue, the studio's primary
+     ----------------------------------------------------------- */
+  --nanjing:        #2E3F6F;
+  --nanjing-deep:   #1F2C53;
+  --nanjing-soft:   #6F84B2;
+  --nanjing-wash:   #B0BAD3;
+  --nanjing-tint:   #DEE3EE;
+
+  /* -----------------------------------------------------------
+     COLORED PENCIL — supporting accents (the pencil set)
+     The blue lives at the top now; the rest of the pencils stay
+     to colour illustration backgrounds and tags.
+     ----------------------------------------------------------- */
+  --pencil-vermilion:      #C8482D;  /* hot earth red */
+  --pencil-vermilion-wash: #E89A87;
+  --pencil-vermilion-soft: #F5D9D0;
+
+  --pencil-ochre:          #D49B2E;  /* mustard / sunlight */
+  --pencil-ochre-wash:     #E8C57E;
+  --pencil-ochre-soft:     #F4E4BD;
+
+  --pencil-sap:            #5E7F3F;  /* sap green */
+  --pencil-sap-wash:       #9DB37A;
+  --pencil-sap-soft:       #D4DCBF;
+
+  --pencil-cobalt:         #2E3F6F;  /* alias of nanjing for old refs */
+  --pencil-cobalt-wash:    #7A9DBE;
+  --pencil-cobalt-soft:    #C4D5E4;
+
+  --pencil-plum:           #6B3960;  /* dark plum */
+  --pencil-plum-wash:      #A87BA0;
+  --pencil-plum-soft:      #DCCBDA;
+
+  --pencil-rose:           #C97189;  /* faded rose */
+  --pencil-rose-wash:      #E0A8B6;
+  --pencil-rose-soft:      #F2D9DF;
+
+  --pencil-graphite:       #4A4842;  /* hard graphite */
+  --pencil-graphite-wash:  #8A877E;
+
+  /* -----------------------------------------------------------
+     SEMANTIC — fg, bg, accents
+     ----------------------------------------------------------- */
+  --bg:           var(--paper);
+  --bg-elev:      var(--paper-white);
+  --bg-sunk:      var(--paper-2);
+
+  --fg:           var(--ink);
+  --fg-2:         var(--ink-2);
+  --fg-muted:     var(--ink-3);
+  --fg-faint:     var(--ink-4);
+  --fg-rule:      var(--ink-5);
+
+  --accent:       var(--nanjing);
+  --accent-wash:  var(--nanjing-wash);
+  --accent-soft:  var(--nanjing-tint);
+
+  --underline:    var(--nanjing);
+  --highlight:    #FFE9A3;          /* yellow marker */
+  --highlight-2:  var(--nanjing-tint);
+
+  --link:         var(--nanjing);
+  --positive:     var(--pencil-sap);
+  --warning:      var(--nanjing);
+  --negative:     var(--nanjing);
+
+  /* -----------------------------------------------------------
+     TYPE — families
+     ----------------------------------------------------------- */
+  /* TeX Gyre Termes carries Latin; Noto Serif SC handles CJK; fallbacks at the end. */
+  --font-serif:   'TeX Gyre Termes', 'Noto Serif SC', 'Times New Roman', 'Iowan Old Style', 'Songti SC', Georgia, serif;
+  --font-cjk:     'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-hand:    'Caveat', 'Bradley Hand', 'Comic Sans MS', cursive;
+  --font-mono:    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* fluid type scale — sketchbook proportions, generous */
+  --t-display: clamp(56px, 9vw, 132px);   /* h1 / hero */
+  --t-h1:      clamp(40px, 5.5vw, 76px);
+  --t-h2:      clamp(30px, 3.8vw, 52px);
+  --t-h3:      clamp(22px, 2.4vw, 32px);
+  --t-h4:      18px;
+  --t-body:    17px;
+  --t-small:   14px;
+  --t-micro:   12px;
+  --t-hand-lg: 48px;
+  --t-hand-md: 28px;
+  --t-hand-sm: 20px;
+
+  /* line heights */
+  --lh-tight:  1.02;
+  --lh-snug:   1.18;
+  --lh-body:   1.55;
+  --lh-loose:  1.75;
+
+  /* tracking */
+  --tr-tight:  -0.02em;
+  --tr-label:  0.14em;
+
+  /* -----------------------------------------------------------
+     SPACING — paper margins
+     ----------------------------------------------------------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --s-10: 144px;
+
+  /* -----------------------------------------------------------
+     RADII — soft, never geometric
+     ----------------------------------------------------------- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-xl: 22px;
+  --r-blob: 60% 40% 55% 45% / 50% 60% 40% 50%;  /* hand-drawn shape */
+
+  /* -----------------------------------------------------------
+     SHADOWS — graphite smudges, never glossy
+     ----------------------------------------------------------- */
+  --shadow-pencil: 0 1px 0 var(--ink-5), 0 6px 18px -10px rgba(26,22,18,0.35);
+  --shadow-card:   0 1px 0 var(--ink-5), 0 18px 40px -22px rgba(26,22,18,0.45);
+  --shadow-lift:   0 2px 0 var(--ink-4), 0 28px 60px -28px rgba(26,22,18,0.55);
+  --shadow-inset:  inset 0 0 0 1px var(--ink-5);
+
+  /* -----------------------------------------------------------
+     STROKES — pencil widths
+     ----------------------------------------------------------- */
+  --stroke-hair: 1px;
+  --stroke-pen:  1.5px;
+  --stroke-marker: 3px;
+  --stroke-brush:  6px;
+
+  /* -----------------------------------------------------------
+     MOTION — gentle, paper-physics
+     ----------------------------------------------------------- */
+  --ease-pencil:   cubic-bezier(.2, .8, .2, 1);
+  --ease-paper:    cubic-bezier(.4, .0, .2, 1);
+  --dur-fast:      120ms;
+  --dur-base:      220ms;
+  --dur-slow:      480ms;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENTS — base styles you can adopt
+   ============================================================ */
+
+body.os-base {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-feature-settings: 'kern', 'liga', 'onum';
+  -webkit-font-smoothing: antialiased;
+}
+
+.os-display {
+  font-family: var(--font-serif);
+  font-size: var(--t-display);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+}
+
+.os-h1 {
+  font-family: var(--font-serif);
+  font-size: var(--t-h1);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-tight);
+}
+.os-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-tight);
+}
+.os-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.os-h4 {
+  font-family: var(--font-serif);
+  font-size: var(--t-h4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.os-body {
+  font-family: var(--font-serif);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+}
+
+.os-lede {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+
+.os-hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: var(--t-hand-md);
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.os-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.os-mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.os-quote {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.35;
+  color: var(--fg-2);
+}
+
+/* ============================================================
+   PAPER TEXTURE — apply to body or any container
+   ============================================================ */
+.os-paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(120, 95, 60, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(60, 45, 30, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+/* a thin "ruled" page */
+.os-ruled {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(47, 93, 140, 0.15) 31px,
+      rgba(47, 93, 140, 0.15) 32px
+    );
+}
+
+/* ============================================================
+   PENCIL MARK — wavy underline you can apply to <em>, links, etc
+   ============================================================ */
+.os-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 6'><path d='M2 4 Q 10 1, 20 3 T 40 3 T 60 3 T 78 3' fill='none' stroke='%232E3F6F' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 80px 6px;
+  padding-bottom: 4px;
+}
+
+.os-highlight {
+  background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%, var(--highlight) 92%, transparent 92%);
+  padding: 0 2px;
+}
+
+/* ============================================================
+   ROUGH BORDER — hand-drawn box outline
+   ============================================================ */
+.os-rough-box {
+  border: 1.5px solid var(--ink);
+  border-radius: 14px 18px 12px 20px / 16px 12px 18px 14px;
+  background: var(--paper-white);
+  box-shadow: 3px 3px 0 var(--ink), 3px 3px 0 0.5px var(--ink);
+}

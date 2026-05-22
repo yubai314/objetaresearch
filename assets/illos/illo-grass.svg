@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="24" fill="#E8C57E"></rect>
+  <g stroke="#16182A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    
+    <line x1="20" y1="194" x2="220" y2="194"></line>
+    
+    <path d="M 56 194 Q 50 152, 60 116"></path>
+    <path d="M 56 194 Q 64 154, 80 124"></path>
+    <path d="M 104 194 Q 96 156, 102 124"></path>
+    <path d="M 104 194 Q 110 152, 124 128"></path>
+    <path d="M 152 194 Q 146 154, 150 116"></path>
+    <path d="M 152 194 Q 158 158, 174 132"></path>
+    <path d="M 196 194 Q 190 160, 192 134"></path>
+    <path d="M 196 194 Q 202 162, 214 142"></path>
+  </g>
+</svg>
